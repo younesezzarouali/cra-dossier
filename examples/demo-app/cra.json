@@ -1,0 +1,9 @@
+{
+  "product_name": "acme-payments-api",
+  "product_version": "1.2.0",
+  "manufacturer": "Acme Software SAS",
+  "manufacturer_address": "Paris, France",
+  "security_contact": "security@acme-software.eu",
+  "support_end_date": "2031-12-31",
+  "product_category": "default"
+}

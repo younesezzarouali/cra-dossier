@@ -1,0 +1,7 @@
+{
+  "CVE-2024-00001": {
+    "status": "not_affected",
+    "justification": "vulnerable_code_not_in_execute_path",
+    "impact_statement": "Example suppression rule: replace with a verified CVE assessment."
+  }
+}

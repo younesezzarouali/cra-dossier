@@ -1,0 +1,72 @@
+name: "CRA Dossier - EU Cyber Resilience Act Gate"
+description: "Generate CycloneDX 1.5 SBOM, OpenVEX v0.2.0, Annex VII technical dossier, and ENISA Article 14 24h early-warning drafts from manifests or existing SBOMs."
+author: "EZZIUM Consulting"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  target-dir:
+    description: "Repository directory to scan for manifests (pom.xml, package-lock.json, requirements.txt, go.mod)"
+    required: false
+    default: "."
+  manifest:
+    description: "Optional path to cra.json product metadata file"
+    required: false
+    default: ""
+  sbom:
+    description: "Optional path to an existing CycloneDX or SPDX JSON SBOM"
+    required: false
+    default: ""
+  vex:
+    description: "Optional path to .cra-vex.json suppression rules"
+    required: false
+    default: ""
+  output-dir:
+    description: "Directory where compliance artifacts are written"
+    required: false
+    default: "cra-output"
+  fail-on-kev:
+    description: "Exit with code 2 when an actively exploited CISA KEV vulnerability is detected"
+    required: false
+    default: "true"
+  fail-on-vuln:
+    description: "Exit with code 3 when any unresolved advisory is detected"
+    required: false
+    default: "false"
+
+outputs:
+  readiness-score:
+    description: "CRA readiness score (0-100)"
+    value: ${{ steps.run-scan.outputs.readiness_score }}
+  kev-count:
+    description: "Number of actively exploited CISA KEV findings (Article 14 24h)"
+    value: ${{ steps.run-scan.outputs.kev_count }}
+  vuln-count:
+    description: "Number of standard advisories under investigation"
+    value: ${{ steps.run-scan.outputs.vuln_count }}
+  component-count:
+    description: "Number of unique components scanned"
+    value: ${{ steps.run-scan.outputs.component_count }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python 3
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+
+    - name: Run cra-dossier
+      id: run-scan
+      shell: bash
+      env:
+        PYTHONPATH: ${{ github.action_path }}
+      run: |
+        ARGS=("scan" "${{ inputs.target-dir }}" "--out" "${{ inputs.output-dir }}")
+        if [[ -n "${{ inputs.manifest }}" ]]; then ARGS+=("--manifest" "${{ inputs.manifest }}"); fi
+        if [[ -n "${{ inputs.sbom }}" ]]; then ARGS+=("--sbom" "${{ inputs.sbom }}"); fi
+        if [[ -n "${{ inputs.vex }}" ]]; then ARGS+=("--vex" "${{ inputs.vex }}"); fi
+        if [[ "${{ inputs.fail-on-kev }}" == "true" ]]; then ARGS+=("--fail-on-kev"); fi
+        if [[ "${{ inputs.fail-on-vuln }}" == "true" ]]; then ARGS+=("--fail-on-vuln"); fi
+        python3 -m cra_dossier "${ARGS[@]}"

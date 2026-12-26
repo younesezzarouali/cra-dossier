@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cra-dossier"
+version = "0.1.0"
+description = "Zero-dependency CLI and GitHub Action for EU Cyber Resilience Act (CRA) compliance dossiers."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Younes Ezzarouali (EZZIUM Consulting)", email = "youness.ezzarouali@gmail.com" }
+]
+keywords = ["eu-cra", "cyber-resilience-act", "sbom", "cyclonedx", "openvex", "cisa-kev", "enisa", "github-action"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.scripts]
+cra-dossier = "cra_dossier.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/younesezzarouali/cra-dossier"
+Repository = "https://github.com/younesezzarouali/cra-dossier"
+Issues = "https://github.com/younesezzarouali/cra-dossier/issues"
+Sponsor = "https://ezzium.fr"
+
+[tool.setuptools.packages.find]
+include = ["cra_dossier*"]
